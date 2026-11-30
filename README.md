@@ -2,6 +2,18 @@
 
 Быстрый портативный Hi-Res аудиоплеер для терминала (Windows и Linux) на Rust (`ratatui` + `symphonia` + `cpal` / `wasapi` + `rustfft`).
 
+## Android (Termux)
+
+Без готовой сборки, нужно собрать на телефоне (один раз):
+
+```sh
+pkg install -y git
+git clone https://github.com/xwemi1136-netizen/music-cli
+cd music-cli && bash termux-install.sh
+```
+
+Потом запускай командой `music`. Звук на Android идёт через систему (AAudio/OpenSL), отдельно ставить ALSA не нужно.
+
 ## Установка одной командой
 
 ### Linux (x86_64)

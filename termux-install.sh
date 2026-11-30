@@ -8,7 +8,8 @@ pkg update -y
 pkg install -y rust clang pkg-config git
 
 echo "2/3 Собираю music-cli (первый раз может занять 30–60 минут, телефон не выключай)…"
-cargo build --release --locked
+# on a phone, skip the slow whole-program optimisation: much faster build, a tiny bit slower binary
+CARGO_PROFILE_RELEASE_LTO=false CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 cargo build --release --locked
 
 echo "3/3 Ставлю команду music…"
 mkdir -p "$HOME/bin"
